@@ -1,0 +1,5 @@
+check,result
+master row count matches annual files,True
+annual project counts match JSON files,True
+no missing application IDs,True
+no exact duplicate funding rows,True

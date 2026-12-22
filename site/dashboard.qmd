@@ -1,0 +1,133 @@
+---
+title: "Explore the NIH portfolio"
+author: "Amanda Middelthon"
+format:
+  html:
+    title-block-banner: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(plotly)
+library(scales)
+annual <- read_csv("data/annual.csv",show_col_types=FALSE)
+categories <- read_csv("data/categories.csv",show_col_types=FALSE)
+co <- read_csv("data/biotechnology_co_2025.csv",show_col_types=FALSE)
+terms <- read_csv("data/selected_terms_2025.csv",show_col_types=FALSE)
+ink <- "#102f3a"; teal <- "#087e81"; blue <- "#2563a6"; gold <- "#d09529"
+base_layout <- list(font=list(family="Arial, sans-serif",color=ink),
+                    paper_bgcolor="white",plot_bgcolor="white",
+                    margin=list(l=85,r=30,t=55,b=55),
+                    xaxis=list(gridcolor="#e6eeee",zeroline=FALSE),
+                    yaxis=list(gridcolor="#e6eeee",zeroline=FALSE))
+```
+
+::: {.story-wrap}
+
+# Explore the data
+
+Start with the full NIH portfolio, then explore the Biotechnology label. Hover for exact values and use the dropdowns to change a comparison.
+
+## Which spending categories were largest across all NIH projects?
+
+Choose a year to see its eight largest recorded category award totals. These categories overlap and their totals must not be added together.
+
+```{r}
+years <- 2010:2025
+year_data <- lapply(years,function(y) {
+  categories |> filter(fiscal_year==y) |>
+    slice_max(award_dollars,n=8,with_ties=FALSE) |>
+    arrange(award_dollars) |>
+    mutate(short=case_when(category=="Behavioral and Social Science"~"Behavioral & Social",
+                           TRUE~str_trunc(category,27)),
+           billions=award_dollars/1e9,
+           tip=paste0(category," · $",round(billions,2),"B · ",comma(records)," records"))
+})
+d <- year_data[[length(years)]]
+p <- plot_ly(x=d$billions,y=d$short,type="bar",orientation="h",marker=list(color=teal),
+             hovertext=d$tip,hoverinfo="text",showlegend=FALSE)
+buttons <- lapply(seq_along(years),function(i) list(label=as.character(years[i]),method="update",
+      args=list(list(x=list(year_data[[i]]$billions),
+                     y=list(year_data[[i]]$short),
+                     hovertext=list(year_data[[i]]$tip)),
+                list(yaxis=list(categoryorder="array",categoryarray=year_data[[i]]$short,automargin=TRUE,gridcolor="#ffffff")))))
+p |> layout(base_layout,xaxis=list(title="Recorded award dollars ($B)",nticks=4,gridcolor="#e6eeee"),
+            yaxis=list(title="",categoryorder="array",categoryarray=d$short,automargin=TRUE,gridcolor="#ffffff",tickfont=list(size=12)),
+            margin=list(l=215,r=25,t=75,b=55),height=430,
+            updatemenus=list(list(type="dropdown",active=length(years)-1,x=1,y=1.12,xanchor="right",yanchor="top",buttons=buttons)))
+```
+
+## How prominent was Biotechnology over time?
+
+These are shares of all NIH-administered records and recorded award dollars. The vertical axis starts at 16% to show changes within this narrow range. Both measures use the exact Biotechnology spending label. Parent and subproject costs may overlap in the total used to calculate the dollar share. See [About the data](data.html#limits-to-interpretation).
+
+```{r}
+p <- plot_ly()
+p <- p |> add_lines(data=annual,x=~fiscal_year,y=~biotechnology_record_share_pct,
+                    name="Share of records",line=list(color=teal,width=3),
+                    text=~paste0(fiscal_year,": ",round(biotechnology_record_share_pct,1),"%"),hoverinfo="text")
+p <- p |> add_lines(data=annual,x=~fiscal_year,y=~biotechnology_award_share_pct,
+                    name="Share of award dollars",line=list(color=blue,width=3),
+                    text=~paste0(fiscal_year,": ",round(biotechnology_award_share_pct,1),"%"),hoverinfo="text")
+p |> layout(base_layout,xaxis=list(title="Year",dtick=3,gridcolor="#e6eeee"),
+            yaxis=list(title="Share (%)",range=c(16,22),ticksuffix="%",gridcolor="#e6eeee"),
+            legend=list(orientation="h",x=0,y=1.15),height=430)
+```
+
+## What else is funded within Biotechnology?
+
+Choose whether to rank additional FY2025 categories by recorded award dollars or by the number of Biotechnology records carrying the category. The ranking changes with the measure. Each record may appear in multiple categories.
+
+```{r}
+metric_data <- list(
+  `Award dollars`=co |> slice_max(award_dollars,n=8,with_ties=FALSE) |> arrange(award_dollars),
+  `Project-year records`=co |> slice_max(records,n=8,with_ties=FALSE) |> arrange(records)
+)
+metric_data <- lapply(metric_data,function(d) d |>
+  mutate(short=str_trunc(category,28),billions=award_dollars/1e9,
+         tip=paste0(category," · $",round(billions,2),"B · ",comma(records)," Biotechnology records")))
+d <- metric_data[[1]]
+p <- plot_ly(x=d$billions,y=d$short,type="bar",orientation="h",marker=list(color=teal),
+             hovertext=d$tip,hoverinfo="text",showlegend=FALSE)
+buttons <- list(
+  list(label="Award dollars",method="update",
+       args=list(list(x=list(metric_data[[1]]$billions),y=list(metric_data[[1]]$short),hovertext=list(metric_data[[1]]$tip)),
+                 list(xaxis=list(title="Recorded award dollars ($B)",gridcolor="#e6eeee"),
+                      yaxis=list(categoryorder="array",categoryarray=metric_data[[1]]$short,automargin=TRUE,gridcolor="#ffffff")))),
+  list(label="Project-year records",method="update",
+       args=list(list(x=list(metric_data[[2]]$records),y=list(metric_data[[2]]$short),hovertext=list(metric_data[[2]]$tip)),
+                 list(xaxis=list(title="Biotechnology records",gridcolor="#e6eeee"),
+                      yaxis=list(categoryorder="array",categoryarray=metric_data[[2]]$short,automargin=TRUE,gridcolor="#ffffff"))))
+)
+p |> layout(base_layout,xaxis=list(title="Recorded award dollars ($B)",gridcolor="#e6eeee"),
+            yaxis=list(title="",categoryorder="array",categoryarray=d$short,automargin=TRUE,gridcolor="#ffffff",tickfont=list(size=12)),
+            margin=list(l=215,r=25,t=75,b=55),height=430,
+            updatemenus=list(list(type="dropdown",active=0,x=1,y=1.12,xanchor="right",yanchor="top",buttons=buttons)))
+```
+
+## Which research terms appear within Biotechnology?
+
+Each bar counts FY2025 project-year records with both the **Biotechnology spending category** and the listed **project term**. For example, the Genomics bar shows how many Biotechnology-labeled records also mention Genomics in NIH's preferred terms. These are selected, specific terms from the analysis rather than the ten most common words overall. One record can appear in several bars.
+
+```{r}
+d <- terms |> slice_max(records,n=10,with_ties=FALSE) |> arrange(records) |>
+  mutate(short=case_when(term=="Magnetic Resonance Imaging"~"MRI",
+                         term=="CRISPR/Cas technology"~"CRISPR/Cas",
+                         TRUE~str_trunc(term,24)))
+plot_ly(d,x=~records,y=~short,type="bar",orientation="h",
+        marker=list(color=ifelse(d$term=="Genomics",gold,teal)),
+        hovertext=~paste0(term," · ",comma(records)," records (",round(share_pct,1),"%)"),
+        hoverinfo="text") |>
+  layout(base_layout,xaxis=list(title="Biotechnology records with the term",tickformat=",",nticks=4,gridcolor="#e6eeee"),
+         yaxis=list(title="",automargin=TRUE,gridcolor="#ffffff",tickfont=list(size=12)),
+         margin=list(l=215,r=25,t=35,b=55),height=430)
+```
+
+[Read the results](results.html) or [review the methods and downloads](data.html).
+
+:::

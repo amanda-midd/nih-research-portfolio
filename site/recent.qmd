@@ -1,0 +1,73 @@
+---
+title: "Recent projects in biotech"
+format:
+  html:
+    title-block-banner: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(scales)
+snapshot <- read_csv("data/snapshot_2026.csv",show_col_types=FALSE)
+themes <- read_csv("data/snapshot_themes_2026.csv",show_col_types=FALSE)
+cohort_size <- themes$cohort_records[1]
+title_matches <- themes$title_matches[1]
+```
+
+::: {.story-wrap}
+
+# Recent projects in biotech
+
+The saved FY2026 RePORTER API file has no populated NIH spending-category field, but it does have project terms. Among NIH-administered records, **`r comma(cohort_size)` carry the exact preferred term “Biotechnology.”** Only **`r comma(title_matches)`** of these records also use that word in their titles.
+
+These are examples of recent biotechnology projects in FY2026. They were not used in the FY2010–FY2025 analysis.
+
+## Themes among the matched records
+
+The chart shows common research themes in the FY2026 records tagged with Biotechnology. I grouped recurring, specific project terms from the analysis into themes such as genomics and gene editing, cells and therapies, and vaccines. A record appears in a theme when it contains at least one of that theme’s terms. A record can appear in more than one theme.
+
+::: {.chart-block}
+```{r}
+#| fig-width: 10
+#| fig-height: 4.4
+themes |>
+  mutate(theme=fct_reorder(theme,records)) |>
+  ggplot(aes(records,theme)) +
+  geom_col(fill="#087e81",width=.7) +
+  geom_text(aes(label=paste0(comma(records)," (",number(share_pct,accuracy=.1),"%)")),
+            hjust=-.12,color="#102f3a",size=3.6) +
+  scale_x_continuous(labels=comma,expand=expansion(mult=c(0,.2))) +
+  labs(title="Selected themes in FY2026 term-matched records",x="Project-year records",y=NULL) +
+  theme_minimal(base_family="sans",base_size=12) +
+  theme(plot.title=element_text(face="bold",size=16,color="#102f3a"),
+        axis.text=element_text(color="#4c6670"),panel.grid.minor=element_blank(),
+        panel.grid.major.y=element_blank(),panel.grid.major.x=element_blank())
+```
+:::
+
+The counts describe project-year records, not unique projects or separate funding amounts.
+
+## Illustrative projects
+
+These examples were selected to show a range of research, not ranked by award size. Each carries the exact Biotechnology preferred term. Most do not mention it in the title.
+
+<div class="project-card-grid">
+```{r}
+#| results: asis
+for (i in seq_len(nrow(snapshot))) {
+  r <- snapshot[i,]
+  match_note <- ifelse(r$title_match=="yes","title and preferred term","preferred term")
+  cat(sprintf('<div class="project-card"><div class="meta">FY2026 · %s · %s match · %s · %s</div><h3>%s</h3><a href="%s" target="_blank" rel="noopener">View NIH project record</a></div>\n',
+      htmltools::htmlEscape(r$example_theme), match_note,
+      htmltools::htmlEscape(r$organization_name),
+      dollar(r$award_amount,accuracy=1),
+      htmltools::htmlEscape(r$project_title),
+      htmltools::htmlEscape(r$project_url)))
+}
+```
+</div>
+
+<div class="action-row"><a href="results.html">Read the historical results</a><a class="secondary" href="data.html">About the data</a></div>
+
+:::

@@ -1,0 +1,5 @@
+tidyverse
+scales
+gt
+gtExtras
+plotly

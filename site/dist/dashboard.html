@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Amanda Middelthon">
+
+<title>Explore the NIH portfolio – Inside the NIH research portfolio</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cff244f28f90c40ed3cb630813603161.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+<link rel="stylesheet" href="styles-v5.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Inside the NIH research portfolio</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./data.html"> 
+<span class="menu-text">About the data</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./dashboard.html" aria-current="page"> 
+<span class="menu-text">Explore the data</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./recent.html"> 
+<span class="menu-text">Recent projects in biotech</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./assets/nih_portfolio_slides.pdf"> 
+<span class="menu-text">Slides (PDF)</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Explore the NIH portfolio</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Amanda Middelthon </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="explore-the-data" class="level1 story-wrap">
+<h1>Explore the data</h1>
+<p>Start with the full NIH portfolio, then explore the Biotechnology label. Hover for exact values and use the dropdowns to change a comparison.</p>
+<section id="which-spending-categories-were-largest-across-all-nih-projects" class="level2">
+<h2 class="anchored" data-anchor-id="which-spending-categories-were-largest-across-all-nih-projects">Which spending categories were largest across all NIH projects?</h2>
+<p>Choose a year to see its eight largest recorded category award totals. These categories overlap and their totals must not be added together.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-3907bbfc7871a3c4b242" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-3907bbfc7871a3c4b242">{"x":{"visdat":{"22bd5f0e5763":["function () ","plotlyVisDat"]},"cur_data":"22bd5f0e5763","attrs":{"22bd5f0e5763":{"x":[8.6296090710000009,8.8301118760000001,9.1023030540000001,12.102048949,12.215597687000001,12.486570551,14.978150416,18.526521371000001],"y":["Behavioral & Social","Biotechnology","Brain Disorders","Neurosciences","Genetics","Prevention","Translational Research","Clinical Research"],"orientation":"h","marker":{"color":"#087e81"},"hovertext":["Behavioral and Social Science · $8.63B · 15,155 records","Biotechnology · $8.83B · 13,741 records","Brain Disorders · $9.1B · 14,356 records","Neurosciences · $12.1B · 19,760 records","Genetics · $12.22B · 20,668 records","Prevention · $12.49B · 17,588 records","Translational Research · $14.98B · 22,004 records","Clinical Research · $18.53B · 26,248 records"],"hoverinfo":"text","showlegend":false,"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":430,"margin":{"b":55,"l":215,"t":75,"r":25},"xaxis":{"domain":[0,1],"automargin":true,"title":"Recorded award dollars ($B)","nticks":4,"gridcolor":"#e6eeee"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","categoryorder":"array","categoryarray":["Behavioral & Social","Biotechnology","Brain Disorders","Neurosciences","Genetics","Prevention","Translational Research","Clinical Research"],"gridcolor":"#ffffff","tickfont":{"size":12},"type":"category"},"updatemenus":[{"type":"dropdown","active":15,"x":1,"y":1.1200000000000001,"xanchor":"right","yanchor":"top","buttons":[{"label":"2010","method":"update","args":[{"x":[[4.2935109090000001,4.3360878779999998,6.1476561939999996,6.2521321419999998,6.538602901,7.1192984680000002,8.6357039439999994,11.559934223999999]],"y":[["Infectious Diseases","Brain Disorders","Neurosciences","Biotechnology","Cancer","Prevention","Genetics","Clinical Research"]],"hovertext":[["Infectious Diseases · $4.29B · 9,079 records","Brain Disorders · $4.34B · 11,487 records","Neurosciences · $6.15B · 17,302 records","Biotechnology · $6.25B · 13,701 records","Cancer · $6.54B · 15,744 records","Prevention · $7.12B · 12,782 records","Genetics · $8.64B · 20,274 records","Clinical Research · $11.56B · 23,181 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Infectious Diseases","Brain Disorders","Neurosciences","Biotechnology","Cancer","Prevention","Genetics","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2011","method":"update","args":[{"x":[[3.8097654460000001,3.8843465770000001,5.4773563860000003,5.4850420150000003,5.5023237659999999,6.3246319980000001,7.0239235989999997,9.9054223839999995]],"y":[["Brain Disorders","Infectious Diseases","Biotechnology","Cancer","Neurosciences","Prevention","Genetics","Clinical Research"]],"hovertext":[["Brain Disorders · $3.81B · 10,344 records","Infectious Diseases · $3.88B · 7,863 records","Biotechnology · $5.48B · 12,028 records","Cancer · $5.49B · 13,437 records","Neurosciences · $5.5B · 15,474 records","Prevention · $6.32B · 11,506 records","Genetics · $7.02B · 17,420 records","Clinical Research · $9.91B · 19,794 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Brain Disorders","Infectious Diseases","Biotechnology","Cancer","Neurosciences","Prevention","Genetics","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2012","method":"update","args":[{"x":[[3.9374765620000001,4.0413408999999998,5.6833727769999998,5.7447529509999997,6.0737662209999996,6.3454157870000003,7.5289995320000003,10.832655686000001]],"y":[["Infectious Diseases","HIV/AIDS","Neurosciences","Cancer","Biotechnology","Prevention","Genetics","Clinical Research"]],"hovertext":[["Infectious Diseases · $3.94B · 8,176 records","HIV/AIDS · $4.04B · 5,627 records","Neurosciences · $5.68B · 15,927 records","Cancer · $5.74B · 14,571 records","Biotechnology · $6.07B · 13,009 records","Prevention · $6.35B · 12,492 records","Genetics · $7.53B · 17,968 records","Clinical Research · $10.83B · 21,302 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Infectious Diseases","HIV/AIDS","Neurosciences","Cancer","Biotechnology","Prevention","Genetics","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2013","method":"update","args":[{"x":[[3.8093939639999999,4.9769004370000003,5.3848902409999999,5.4134417849999998,5.6697828970000002,7.0575695549999997,7.065391516,10.51800841]],"y":[["HIV/AIDS","Infectious Diseases","Cancer","Neurosciences","Biotechnology","Prevention","Genetics","Clinical Research"]],"hovertext":[["HIV/AIDS · $3.81B · 5,809 records","Infectious Diseases · $4.98B · 9,791 records","Cancer · $5.38B · 14,069 records","Neurosciences · $5.41B · 15,521 records","Biotechnology · $5.67B · 12,567 records","Prevention · $7.06B · 13,604 records","Genetics · $7.07B · 17,559 records","Clinical Research · $10.52B · 20,764 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["HIV/AIDS","Infectious Diseases","Cancer","Neurosciences","Biotechnology","Prevention","Genetics","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2014","method":"update","args":[{"x":[[3.9060640979999999,5.0914367560000002,5.5304035770000004,5.663963656,5.8532414240000001,7.2482983369999996,7.2592042829999999,11.022906236000001]],"y":[["HIV/AIDS","Infectious Diseases","Cancer","Neurosciences","Biotechnology","Prevention","Genetics","Clinical Research"]],"hovertext":[["HIV/AIDS · $3.91B · 5,800 records","Infectious Diseases · $5.09B · 9,586 records","Cancer · $5.53B · 13,697 records","Neurosciences · $5.66B · 15,441 records","Biotechnology · $5.85B · 12,533 records","Prevention · $7.25B · 13,800 records","Genetics · $7.26B · 17,379 records","Clinical Research · $11.02B · 21,140 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["HIV/AIDS","Infectious Diseases","Cancer","Neurosciences","Biotechnology","Prevention","Genetics","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2015","method":"update","args":[{"x":[[3.8936701500000002,5.0958163379999997,5.4834637820000003,5.8129693009999999,5.97100879,7.3215274450000001,7.3807405670000001,11.214067536]],"y":[["Behavioral & Social","Infectious Diseases","Cancer","Neurosciences","Biotechnology","Prevention","Genetics","Clinical Research"]],"hovertext":[["Behavioral and Social Science · $3.89B · 9,895 records","Infectious Diseases · $5.1B · 9,866 records","Cancer · $5.48B · 13,298 records","Neurosciences · $5.81B · 15,719 records","Biotechnology · $5.97B · 12,744 records","Prevention · $7.32B · 13,597 records","Genetics · $7.38B · 17,382 records","Clinical Research · $11.21B · 21,538 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Behavioral & Social","Infectious Diseases","Cancer","Neurosciences","Biotechnology","Prevention","Genetics","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2016","method":"update","args":[{"x":[[4.5628900630000002,5.6093581639999996,5.7341015259999999,6.4067948660000003,6.5638880510000002,7.7103956120000001,8.0056135499999996,12.00442327]],"y":[["Brain Disorders","Infectious Diseases","Cancer","Biotechnology","Neurosciences","Prevention","Genetics","Clinical Research"]],"hovertext":[["Brain Disorders · $4.56B · 11,054 records","Infectious Diseases · $5.61B · 10,337 records","Cancer · $5.73B · 13,354 records","Biotechnology · $6.41B · 13,191 records","Neurosciences · $6.56B · 16,380 records","Prevention · $7.71B · 14,029 records","Genetics · $8.01B · 18,073 records","Clinical Research · $12B · 22,301 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Brain Disorders","Infectious Diseases","Cancer","Biotechnology","Neurosciences","Prevention","Genetics","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2017","method":"update","args":[{"x":[[5.1380558189999999,5.7887701370000002,6.1307264249999998,6.5207911699999999,7.3908864190000001,8.4256708430000007,8.5574479839999995,12.583976472]],"y":[["Brain Disorders","Infectious Diseases","Cancer","Biotechnology","Neurosciences","Genetics","Prevention","Clinical Research"]],"hovertext":[["Brain Disorders · $5.14B · 11,797 records","Infectious Diseases · $5.79B · 10,473 records","Cancer · $6.13B · 13,426 records","Biotechnology · $6.52B · 13,195 records","Neurosciences · $7.39B · 17,348 records","Genetics · $8.43B · 18,770 records","Prevention · $8.56B · 14,307 records","Clinical Research · $12.58B · 22,950 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Brain Disorders","Infectious Diseases","Cancer","Biotechnology","Neurosciences","Genetics","Prevention","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2018","method":"update","args":[{"x":[[5.8335107730000004,6.139260116,6.4983095779999998,6.8746685960000002,8.2915611899999995,9.0209807180000006,9.3207970319999998,13.756826702]],"y":[["Brain Disorders","Infectious Diseases","Cancer","Biotechnology","Neurosciences","Genetics","Prevention","Clinical Research"]],"hovertext":[["Brain Disorders · $5.83B · 13,116 records","Infectious Diseases · $6.14B · 11,006 records","Cancer · $6.5B · 17,747 records","Biotechnology · $6.87B · 15,100 records","Neurosciences · $8.29B · 18,850 records","Genetics · $9.02B · 20,590 records","Prevention · $9.32B · 16,095 records","Clinical Research · $13.76B · 25,909 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Brain Disorders","Infectious Diseases","Cancer","Biotechnology","Neurosciences","Genetics","Prevention","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2019","method":"update","args":[{"x":[[6.6904214130000002,6.6984224579999996,6.8995048509999997,7.167849028,9.5746761710000001,9.7667786299999992,10.077209909,15.774447413000001]],"y":[["Cancer","Behavioral & Social","Brain Disorders","Biotechnology","Neurosciences","Genetics","Prevention","Clinical Research"]],"hovertext":[["Cancer · $6.69B · 14,994 records","Behavioral and Social Science · $6.7B · 13,937 records","Brain Disorders · $6.9B · 13,942 records","Biotechnology · $7.17B · 14,080 records","Neurosciences · $9.57B · 19,972 records","Genetics · $9.77B · 20,758 records","Prevention · $10.08B · 16,313 records","Clinical Research · $15.77B · 26,227 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Cancer","Behavioral & Social","Brain Disorders","Biotechnology","Neurosciences","Genetics","Prevention","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2020","method":"update","args":[{"x":[[7.5212547320000001,7.5946349680000003,8.2374211620000004,9.1173126250000003,10.226246714,10.472912364999999,11.702256773,18.223563315]],"y":[["Brain Disorders","Clinical Trials and Supp...","Biotechnology","Infectious Diseases","Neurosciences","Genetics","Prevention","Clinical Research"]],"hovertext":[["Brain Disorders · $7.52B · 14,568 records","Clinical Trials and Supportive Activities · $7.59B · 8,265 records","Biotechnology · $8.24B · 14,062 records","Infectious Diseases · $9.12B · 12,869 records","Neurosciences · $10.23B · 20,660 records","Genetics · $10.47B · 21,440 records","Prevention · $11.7B · 17,340 records","Clinical Research · $18.22B · 27,187 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Brain Disorders","Clinical Trials and Supp...","Biotechnology","Infectious Diseases","Neurosciences","Genetics","Prevention","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2021","method":"update","args":[{"x":[[7.5005005520000001,7.8481562550000001,8.2028739730000009,8.8488441780000002,10.530203867999999,10.785519352,11.579555697,18.334329337]],"y":[["Clinical Trials and Supp...","Brain Disorders","Biotechnology","Infectious Diseases","Genetics","Neurosciences","Prevention","Clinical Research"]],"hovertext":[["Clinical Trials and Supportive Activities · $7.5B · 8,537 records","Brain Disorders · $7.85B · 14,740 records","Biotechnology · $8.2B · 13,835 records","Infectious Diseases · $8.85B · 13,070 records","Genetics · $10.53B · 21,744 records","Neurosciences · $10.79B · 21,009 records","Prevention · $11.58B · 17,469 records","Clinical Research · $18.33B · 27,488 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Clinical Trials and Supp...","Brain Disorders","Biotechnology","Infectious Diseases","Genetics","Neurosciences","Prevention","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2022","method":"update","args":[{"x":[[8.0122762900000009,8.3873310140000008,8.4587801010000003,8.6961702299999999,11.140679094999999,11.36849937,11.673848576999999,17.966840359999999]],"y":[["Behavioral & Social","Brain Disorders","Infectious Diseases","Biotechnology","Genetics","Neurosciences","Prevention","Clinical Research"]],"hovertext":[["Behavioral and Social Science · $8.01B · 16,124 records","Brain Disorders · $8.39B · 15,536 records","Infectious Diseases · $8.46B · 12,664 records","Biotechnology · $8.7B · 14,689 records","Genetics · $11.14B · 21,788 records","Neurosciences · $11.37B · 21,651 records","Prevention · $11.67B · 17,875 records","Clinical Research · $17.97B · 27,907 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Behavioral & Social","Brain Disorders","Infectious Diseases","Biotechnology","Genetics","Neurosciences","Prevention","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2023","method":"update","args":[{"x":[[8.2429296989999994,8.6829149979999993,8.7970529499999994,8.8018550740000006,11.489757173999999,12.048314577999999,12.352337236,18.745601764]],"y":[["Infectious Diseases","Behavioral & Social","Brain Disorders","Biotechnology","Genetics","Neurosciences","Prevention","Clinical Research"]],"hovertext":[["Infectious Diseases · $8.24B · 12,506 records","Behavioral and Social Science · $8.68B · 17,052 records","Brain Disorders · $8.8B · 15,757 records","Biotechnology · $8.8B · 15,011 records","Genetics · $11.49B · 22,258 records","Neurosciences · $12.05B · 21,878 records","Prevention · $12.35B · 18,771 records","Clinical Research · $18.75B · 28,436 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Infectious Diseases","Behavioral & Social","Brain Disorders","Biotechnology","Genetics","Neurosciences","Prevention","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2024","method":"update","args":[{"x":[[8.0202510470000004,8.7797178910000007,8.7941913009999997,8.9162206820000005,11.699216387,12.004996395999999,12.257956505999999,18.619832089999999]],"y":[["Cancer","Biotechnology","Behavioral & Social","Brain Disorders","Genetics","Neurosciences","Prevention","Clinical Research"]],"hovertext":[["Cancer · $8.02B · 15,281 records","Biotechnology · $8.78B · 14,730 records","Behavioral and Social Science · $8.79B · 16,962 records","Brain Disorders · $8.92B · 15,706 records","Genetics · $11.7B · 22,168 records","Neurosciences · $12B · 21,610 records","Prevention · $12.26B · 18,510 records","Clinical Research · $18.62B · 27,834 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Cancer","Biotechnology","Behavioral & Social","Brain Disorders","Genetics","Neurosciences","Prevention","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"2025","method":"update","args":[{"x":[[8.6296090710000009,8.8301118760000001,9.1023030540000001,12.102048949,12.215597687000001,12.486570551,14.978150416,18.526521371000001]],"y":[["Behavioral & Social","Biotechnology","Brain Disorders","Neurosciences","Genetics","Prevention","Translational Research","Clinical Research"]],"hovertext":[["Behavioral and Social Science · $8.63B · 15,155 records","Biotechnology · $8.83B · 13,741 records","Brain Disorders · $9.1B · 14,356 records","Neurosciences · $12.1B · 19,760 records","Genetics · $12.22B · 20,668 records","Prevention · $12.49B · 17,588 records","Translational Research · $14.98B · 22,004 records","Clinical Research · $18.53B · 26,248 records"]]},{"yaxis":{"categoryorder":"array","categoryarray":["Behavioral & Social","Biotechnology","Brain Disorders","Neurosciences","Genetics","Prevention","Translational Research","Clinical Research"],"automargin":true,"gridcolor":"#ffffff"}}]}]}],"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[8.6296090710000009,8.8301118760000001,9.1023030540000001,12.102048949,12.215597687000001,12.486570551,14.978150416,18.526521371000001],"y":["Behavioral & Social","Biotechnology","Brain Disorders","Neurosciences","Genetics","Prevention","Translational Research","Clinical Research"],"orientation":"h","marker":{"color":"#087e81","line":{"color":"rgba(31,119,180,1)"}},"hovertext":["Behavioral and Social Science · $8.63B · 15,155 records","Biotechnology · $8.83B · 13,741 records","Brain Disorders · $9.1B · 14,356 records","Neurosciences · $12.1B · 19,760 records","Genetics · $12.22B · 20,668 records","Prevention · $12.49B · 17,588 records","Translational Research · $14.98B · 22,004 records","Clinical Research · $18.53B · 26,248 records"],"hoverinfo":["text","text","text","text","text","text","text","text"],"showlegend":false,"type":"bar","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="how-prominent-was-biotechnology-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="how-prominent-was-biotechnology-over-time">How prominent was Biotechnology over time?</h2>
+<p>These are shares of all NIH-administered records and recorded award dollars. The vertical axis starts at 16% to show changes within this narrow range. Both measures use the exact Biotechnology spending label. Parent and subproject costs may overlap in the total used to calculate the dollar share. See <a href="data.html#limits-to-interpretation">About the data</a>.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-132945557865992f7bf0" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-132945557865992f7bf0">{"x":{"visdat":{"22bd1576bf53":["function () ","plotlyVisDat"],"22bd270aed27":["function () ","data"],"22bd3e57af77":["function () ","data"]},"cur_data":"22bd3e57af77","attrs":{"22bd270aed27":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Share of records","line":{"color":"#087e81","width":3},"text":{},"hoverinfo":"text","inherit":true},"22bd3e57af77":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"type":"scatter","mode":"lines","name":"Share of award dollars","line":{"color":"#2563a6","width":3},"text":{},"hoverinfo":"text","inherit":true}},"layout":{"height":430,"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Year","dtick":3,"gridcolor":"#e6eeee"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Share (%)","range":[16,22],"ticksuffix":"%","gridcolor":"#e6eeee"},"legend":{"orientation":"h","x":0,"y":1.1499999999999999},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[17.859999999999999,17.901,18.628,18.565999999999999,18.765999999999998,19.007999999999999,19.315999999999999,18.826000000000001,19.497,18.553999999999998,17.966000000000001,17.492000000000001,18.306999999999999,18.469999999999999,18.52,18.788],"type":"scatter","mode":"lines","name":"Share of records","line":{"color":"#087e81","width":3},"text":["2010: 17.9%","2011: 17.9%","2012: 18.6%","2013: 18.6%","2014: 18.8%","2015: 19%","2016: 19.3%","2017: 18.8%","2018: 19.5%","2019: 18.6%","2020: 18%","2021: 17.5%","2022: 18.3%","2023: 18.5%","2024: 18.5%","2025: 18.8%"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[18.515000000000001,18.472999999999999,19.541,19.219999999999999,19.274999999999999,19.559999999999999,19.742000000000001,19.074000000000002,18.841999999999999,18.204999999999998,18.818999999999999,18.146999999999998,18.474,18.300000000000001,18.628,19.094999999999999],"type":"scatter","mode":"lines","name":"Share of award dollars","line":{"color":"#2563a6","width":3},"text":["2010: 18.5%","2011: 18.5%","2012: 19.5%","2013: 19.2%","2014: 19.3%","2015: 19.6%","2016: 19.7%","2017: 19.1%","2018: 18.8%","2019: 18.2%","2020: 18.8%","2021: 18.1%","2022: 18.5%","2023: 18.3%","2024: 18.6%","2025: 19.1%"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text","text","text","text"],"marker":{"color":"rgba(255,127,14,1)","line":{"color":"rgba(255,127,14,1)"}},"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="what-else-is-funded-within-biotechnology" class="level2">
+<h2 class="anchored" data-anchor-id="what-else-is-funded-within-biotechnology">What else is funded within Biotechnology?</h2>
+<p>Choose whether to rank additional FY2025 categories by recorded award dollars or by the number of Biotechnology records carrying the category. The ranking changes with the measure. Each record may appear in multiple categories.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-ee8eecac73475775b874" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-ee8eecac73475775b874">{"x":{"visdat":{"22bd7f63e904":["function () ","plotlyVisDat"]},"cur_data":"22bd7f63e904","attrs":{"22bd7f63e904":{"x":[2.1692565149999998,2.349751779,2.4643575150000001,2.6979775930000001,2.7515663799999999,2.797547019,3.941329332,5.1642744870000001],"y":["Cancer","Rare Diseases","Clinical Research","Infectious Diseases","Human Genome","Prevention","Translational Research","Genetics"],"orientation":"h","marker":{"color":"#087e81"},"hovertext":["Cancer · $2.17B · 4,148 Biotechnology records","Rare Diseases · $2.35B · 3,778 Biotechnology records","Clinical Research · $2.46B · 2,939 Biotechnology records","Infectious Diseases · $2.7B · 2,930 Biotechnology records","Human Genome · $2.75B · 3,664 Biotechnology records","Prevention · $2.8B · 2,975 Biotechnology records","Translational Research · $3.94B · 5,759 Biotechnology records","Genetics · $5.16B · 7,926 Biotechnology records"],"hoverinfo":"text","showlegend":false,"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":430,"margin":{"b":55,"l":215,"t":75,"r":25},"xaxis":{"domain":[0,1],"automargin":true,"title":"Recorded award dollars ($B)","gridcolor":"#e6eeee"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","categoryorder":"array","categoryarray":["Cancer","Rare Diseases","Clinical Research","Infectious Diseases","Human Genome","Prevention","Translational Research","Genetics"],"gridcolor":"#ffffff","tickfont":{"size":12},"type":"category"},"updatemenus":[{"type":"dropdown","active":0,"x":1,"y":1.1200000000000001,"xanchor":"right","yanchor":"top","buttons":[{"label":"Award dollars","method":"update","args":[{"x":[[2.1692565149999998,2.349751779,2.4643575150000001,2.6979775930000001,2.7515663799999999,2.797547019,3.941329332,5.1642744870000001]],"y":[["Cancer","Rare Diseases","Clinical Research","Infectious Diseases","Human Genome","Prevention","Translational Research","Genetics"]],"hovertext":[["Cancer · $2.17B · 4,148 Biotechnology records","Rare Diseases · $2.35B · 3,778 Biotechnology records","Clinical Research · $2.46B · 2,939 Biotechnology records","Infectious Diseases · $2.7B · 2,930 Biotechnology records","Human Genome · $2.75B · 3,664 Biotechnology records","Prevention · $2.8B · 2,975 Biotechnology records","Translational Research · $3.94B · 5,759 Biotechnology records","Genetics · $5.16B · 7,926 Biotechnology records"]]},{"xaxis":{"title":"Recorded award dollars ($B)","gridcolor":"#e6eeee"},"yaxis":{"categoryorder":"array","categoryarray":["Cancer","Rare Diseases","Clinical Research","Infectious Diseases","Human Genome","Prevention","Translational Research","Genetics"],"automargin":true,"gridcolor":"#ffffff"}}]},{"label":"Project-year records","method":"update","args":[{"x":[[2930,2939,2975,3664,3778,4148,5759,7926]],"y":[["Infectious Diseases","Clinical Research","Prevention","Human Genome","Rare Diseases","Cancer","Translational Research","Genetics"]],"hovertext":[["Infectious Diseases · $2.7B · 2,930 Biotechnology records","Clinical Research · $2.46B · 2,939 Biotechnology records","Prevention · $2.8B · 2,975 Biotechnology records","Human Genome · $2.75B · 3,664 Biotechnology records","Rare Diseases · $2.35B · 3,778 Biotechnology records","Cancer · $2.17B · 4,148 Biotechnology records","Translational Research · $3.94B · 5,759 Biotechnology records","Genetics · $5.16B · 7,926 Biotechnology records"]]},{"xaxis":{"title":"Biotechnology records","gridcolor":"#e6eeee"},"yaxis":{"categoryorder":"array","categoryarray":["Infectious Diseases","Clinical Research","Prevention","Human Genome","Rare Diseases","Cancer","Translational Research","Genetics"],"automargin":true,"gridcolor":"#ffffff"}}]}]}],"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[2.1692565149999998,2.349751779,2.4643575150000001,2.6979775930000001,2.7515663799999999,2.797547019,3.941329332,5.1642744870000001],"y":["Cancer","Rare Diseases","Clinical Research","Infectious Diseases","Human Genome","Prevention","Translational Research","Genetics"],"orientation":"h","marker":{"color":"#087e81","line":{"color":"rgba(31,119,180,1)"}},"hovertext":["Cancer · $2.17B · 4,148 Biotechnology records","Rare Diseases · $2.35B · 3,778 Biotechnology records","Clinical Research · $2.46B · 2,939 Biotechnology records","Infectious Diseases · $2.7B · 2,930 Biotechnology records","Human Genome · $2.75B · 3,664 Biotechnology records","Prevention · $2.8B · 2,975 Biotechnology records","Translational Research · $3.94B · 5,759 Biotechnology records","Genetics · $5.16B · 7,926 Biotechnology records"],"hoverinfo":["text","text","text","text","text","text","text","text"],"showlegend":false,"type":"bar","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+<section id="which-research-terms-appear-within-biotechnology" class="level2">
+<h2 class="anchored" data-anchor-id="which-research-terms-appear-within-biotechnology">Which research terms appear within Biotechnology?</h2>
+<p>Each bar counts FY2025 project-year records with both the <strong>Biotechnology spending category</strong> and the listed <strong>project term</strong>. For example, the Genomics bar shows how many Biotechnology-labeled records also mention Genomics in NIH’s preferred terms. These are selected, specific terms from the analysis rather than the ten most common words overall. One record can appear in several bars.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-ebb26818c68471f09373" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-ebb26818c68471f09373">{"x":{"visdat":{"22bde5cf005":["function () ","plotlyVisDat"]},"cur_data":"22bde5cf005","attrs":{"22bde5cf005":{"x":{},"y":{},"orientation":"h","marker":{"color":["#087e81","#087e81","#087e81","#087e81","#087e81","#087e81","#087e81","#087e81","#087e81","#d09529"]},"hovertext":{},"hoverinfo":"text","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"bar"}},"layout":{"height":430,"margin":{"b":55,"l":215,"t":35,"r":25},"xaxis":{"domain":[0,1],"automargin":true,"title":"Biotechnology records with the term","tickformat":",","nticks":4,"gridcolor":"#e6eeee"},"yaxis":{"domain":[0,1],"automargin":true,"title":"","gridcolor":"#ffffff","tickfont":{"size":12},"type":"category","categoryorder":"array","categoryarray":["Cell Therapy","CRISPR/Cas","Drug Delivery Systems","gene therapy","genome editing","Genomics","Machine Learning","MRI","Protein Engineering","stem cells"]},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[322,374,575,635,666,758,771,926,1053,3383],"y":["Protein Engineering","MRI","Drug Delivery Systems","genome editing","Machine Learning","Cell Therapy","stem cells","gene therapy","CRISPR/Cas","Genomics"],"orientation":"h","marker":{"color":["#087e81","#087e81","#087e81","#087e81","#087e81","#087e81","#087e81","#087e81","#087e81","#d09529"],"line":{"color":"rgba(31,119,180,1)"}},"hovertext":["Protein Engineering · 322 records (2.3%)","Magnetic Resonance Imaging · 374 records (2.7%)","Drug Delivery Systems · 575 records (4.2%)","genome editing · 635 records (4.6%)","Machine Learning · 666 records (4.8%)","Cell Therapy · 758 records (5.5%)","stem cells · 771 records (5.6%)","gene therapy · 926 records (6.7%)","CRISPR/Cas technology · 1,053 records (7.7%)","Genomics · 3,383 records (24.6%)"],"hoverinfo":["text","text","text","text","text","text","text","text","text","text"],"type":"bar","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p><a href="results.html">Read the results</a> or <a href="data.html">review the methods and downloads</a>.</p>
+</section>
+</section>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

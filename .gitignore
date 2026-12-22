@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+.quarto/
+**/*.knit.md
+**/*.quarto_ipynb
+data_raw/
+data_clean/project_years/
+data_clean/funding_years/
+data_clean/funding_csv_years/
+*master_df.csv
+*.zip
+*.tar.gz
+*.Rproj.user/

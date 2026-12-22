@@ -1,0 +1,5 @@
+check,result
+row total matches,True
+no missing application IDs,True
+no duplicate project-year rows,True
+all fiscal years present,True

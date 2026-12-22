@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: dist
+  resources:
+    - data/categories.csv
+    - data/biotechnology_co_2025.csv
+    - assets/nih_portfolio_slides.pdf
+
+website:
+  title: "Inside the NIH research portfolio"
+  navbar:
+    background: "#0d2b36"
+    foreground: "#ffffff"
+    left:
+      - text: "About the data"
+        href: data.qmd
+      - text: "Results"
+        href: results.qmd
+      - text: "Explore the data"
+        href: dashboard.qmd
+      - text: "Recent projects in biotech"
+        href: recent.qmd
+    right:
+      - text: "Slides (PDF)"
+        href: assets/nih_portfolio_slides.pdf
+
+format:
+  html:
+    theme: cosmo
+    css: styles-v5.css
+    toc: false
+    page-layout: full
+    smooth-scroll: true
+
+execute:
+  echo: false
+  warning: false
+  message: false

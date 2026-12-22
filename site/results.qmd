@@ -1,0 +1,218 @@
+---
+title: "Results"
+author: "Amanda Middelthon"
+format:
+  html:
+    title-block-banner: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(gt)
+library(gtExtras)
+library(plotly)
+library(scales)
+annual <- read_csv("data/annual.csv",show_col_types=FALSE)
+categories <- read_csv("data/categories.csv",show_col_types=FALSE)
+co <- read_csv("data/biotechnology_co_2025.csv",show_col_types=FALSE)
+terms <- read_csv("data/selected_terms_2025.csv",show_col_types=FALSE)
+a0 <- annual |> filter(fiscal_year==2010)
+a1 <- annual |> filter(fiscal_year==2025)
+ink <- "#102f3a"; teal <- "#087e81"; blue <- "#2563a6"; gold <- "#d09529"
+theme_story <- function() {
+  theme_minimal(base_family="sans",base_size=12) +
+    theme(plot.title=element_text(face="bold",size=16,color=ink),
+          axis.title=element_text(color=ink),axis.text=element_text(color="#4c6670"),
+          panel.grid.minor=element_blank(),panel.grid.major.x=element_blank(),
+          legend.position="bottom")
+}
+```
+
+::: {.story-wrap}
+
+# What changed in the NIH portfolio?
+
+## The main findings
+
+Biotechnology is getting more attention as new treatments develop. [Barrett and Digaudio (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12172261/) describe growth in cell and gene therapies, which are one part of the broader field. Public funding matters, too. [Azoulay and colleagues (2019)](https://pmc.ncbi.nlm.nih.gov/articles/PMC6818650/) found that NIH funding increased later patenting by pharmaceutical and biotechnology firms. [Cleary and colleagues (2018)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5878010/) linked NIH-funded research to the science behind all 210 new drugs they examined. These studies made us curious about the NIH portfolio, but they do not tell us whether its Biotechnology category grew.
+
+Across the full NIH portfolio, there were fewer project-year records in FY2025 than in FY2010, while recorded award dollars rose. The [figures below](#funding-and-project-records-over-time) show both trends. Award amounts have not been adjusted for inflation. Parent and subproject amounts may overlap in the totals, as explained in [About the data](data.html#limits-to-interpretation).
+
+Biotechnology appeared on about the same share of NIH-administered project records at both ends of the period, even as its recorded award dollars rose. The [Biotechnology section](#a-closer-look-at-biotechnology) shows the trend, a comparison with Bioengineering, and the types of research inside the label. This suggests that the field's visibility did not translate into a much larger share of NIH project records. The findings describe NIH records. They do not explain why funding changed.
+
+## 1. The NIH portfolio from 2010 to 2025
+
+Between FY2010 and FY2025, the number of NIH-administered project-year records changed from **`r comma(a0$records)` to `r comma(a1$records)`**. Recorded award dollars rose from **`r dollar(a0$award_dollars,scale=1e-9,suffix=" billion",accuracy=.1)` to `r dollar(a1$award_dollars,scale=1e-9,suffix=" billion",accuracy=.1)`**. These award amounts have not been adjusted for inflation. A project-year record is a funded application in one fiscal year, rather than a unique project across its lifetime.
+
+### Funding and project records over time
+
+::: {.chart-block}
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+annual |>
+  mutate(award_billions=award_dollars/1e9) |>
+  ggplot(aes(fiscal_year,award_billions)) +
+  geom_line(color=teal,linewidth=1.2) + geom_point(color=ink,size=1.6) +
+  scale_x_continuous(breaks=seq(2010,2025,3)) +
+  scale_y_continuous(labels=label_dollar(suffix="B"),breaks=seq(20,50,5),limits=c(20,50)) +
+  labs(title="Recorded NIH award dollars rose from FY2010 to FY2025",x=NULL,y="Recorded award dollars") +
+  theme_story()
+```
+:::
+
+The dollar axis begins at $20 billion to make changes easier to see. Award amounts have not been adjusted for inflation. Parent and subproject costs may overlap in these totals. See [About the data](data.html#limits-to-interpretation).
+
+::: {.chart-block}
+```{r}
+#| fig-width: 10
+#| fig-height: 4.2
+annual |>
+  ggplot(aes(fiscal_year,records)) +
+  geom_line(color=blue,linewidth=1.2) + geom_point(color=ink,size=1.6) +
+  scale_x_continuous(breaks=seq(2010,2025,3)) +
+  scale_y_continuous(labels=comma,expand=expansion(mult=c(.04,.08))) +
+  labs(title="Project-year record counts did not rise in parallel",x=NULL,y="Project records per year") +
+  theme_story()
+```
+:::
+
+### Largest spending categories across all NIH projects
+
+Select any fiscal year to see its eight largest spending categories by recorded award dollars across **all NIH-administered projects**. The ranking changes with the year. Categories overlap, so the totals must not be added together.
+
+```{r}
+years <- 2010:2025
+category_year <- lapply(years,function(y) {
+  categories |> filter(fiscal_year==y) |>
+    slice_max(award_dollars,n=8,with_ties=FALSE) |>
+    arrange(award_dollars) |>
+    mutate(short=str_trunc(category,27),billions=award_dollars/1e9,
+           tip=paste0(category," · $",round(billions,2),"B · ",comma(records)," records"))
+})
+d <- category_year[[length(years)]]
+p <- plot_ly(x=d$billions,y=d$short,type="bar",orientation="h",marker=list(color=teal),
+             hovertext=d$tip,hoverinfo="text",showlegend=FALSE)
+buttons <- lapply(seq_along(years),function(i) list(label=as.character(years[i]),method="update",
+  args=list(list(x=list(category_year[[i]]$billions),y=list(category_year[[i]]$short),
+                 hovertext=list(category_year[[i]]$tip)),
+            list(yaxis=list(categoryorder="array",categoryarray=category_year[[i]]$short,
+                            automargin=TRUE,gridcolor="#ffffff")))))
+p |> layout(font=list(family="Arial, sans-serif",color=ink),paper_bgcolor="white",plot_bgcolor="white",
+            xaxis=list(title="Recorded award dollars ($B)",gridcolor="#e6eeee"),
+            yaxis=list(title="",categoryorder="array",categoryarray=d$short,
+                       automargin=TRUE,gridcolor="#ffffff",tickfont=list(size=12)),
+            margin=list(l=220,r=30,t=75,b=55),height=440,
+            updatemenus=list(list(type="dropdown",active=length(years)-1,
+                                  x=1,y=1.13,xanchor="right",yanchor="top",buttons=buttons)))
+```
+
+## 2. A closer look at Biotechnology
+
+[NIH defines biotechnology](https://nigms.nih.gov/education/glossary) broadly as using living organisms or biological systems to make useful products and processes. For this project, I used the exact **Biotechnology** spending category assigned by NIH. A project can have this label even when the word does not appear in its title or abstract. [NIH explains how RCDC categories are assigned](https://report.nih.gov/funding/categorical-spending/rcdc).
+
+Biotechnology often seems like a growing field, especially with attention to gene editing and new therapies. We wanted to see whether NIH project counts and funding reflected that impression. The exact Biotechnology spending label appeared on **`r comma(a0$biotechnology_records)` records in FY2010 and `r comma(a1$biotechnology_records)` in FY2025**. That is **`r number(a0$biotechnology_record_share_pct,accuracy=.1)`% and `r number(a1$biotechnology_record_share_pct,accuracy=.1)`%** of all NIH-administered records in those years. Biotechnology's share of project records was fairly steady. The FY2025 count includes records that also carried Bioengineering. Each Biotechnology record is counted once.
+
+Recorded award dollars on Biotechnology records rose from **`r dollar(a0$biotechnology_award_dollars,scale=1e-9,suffix=" billion",accuracy=.1)` to `r dollar(a1$biotechnology_award_dollars,scale=1e-9,suffix=" billion",accuracy=.1)`**. These amounts have not been adjusted for inflation. Their share of all recorded award dollars changed from **`r number(a0$biotechnology_award_share_pct,accuracy=.1)`% to `r number(a1$biotechnology_award_share_pct,accuracy=.1)`%**. Because parent and subproject costs may overlap in the full portfolio total, these dollar shares should be read with caution. The records do not tell us why funding changed. NIH does not set a separate budget for the Biotechnology category.
+
+### Biotechnology and Bioengineering
+
+Bioengineering is a related research area that often overlaps with Biotechnology in NIH's spending categories. In FY2025, **3,952 project-year records carried both labels**. Comparing their shares of all NIH-administered records helps account for changes in the size of the full portfolio. The figure shows that Biotechnology's share changed little from FY2010 to FY2025, while Bioengineering's share grew. Because a record can carry both labels, the shares should not be added together.
+
+::: {.chart-block}
+```{r}
+#| fig-width: 10
+#| fig-height: 3.7
+comparison <- tibble(
+  label=factor(c("Biotechnology","Bioengineering"),levels=c("Bioengineering","Biotechnology")),
+  share_2010=c(a0$biotechnology_record_share_pct,a0$bioengineering_record_share_pct),
+  share_2025=c(a1$biotechnology_record_share_pct,a1$bioengineering_record_share_pct),
+  change=c(a1$biotechnology_record_share_pct-a0$biotechnology_record_share_pct,
+           a1$bioengineering_record_share_pct-a0$bioengineering_record_share_pct))
+ggplot(comparison,aes(y=label)) +
+  geom_segment(aes(x=share_2010,xend=share_2025,yend=label),color="#b8cece",linewidth=2.3) +
+  geom_point(aes(x=share_2010),color=blue,size=4) +
+  geom_point(aes(x=share_2025),color=teal,size=4) +
+  geom_text(aes(x=23,label=paste0("+",round(change,1)," points")),hjust=0,color=ink,size=4) +
+  scale_x_continuous(limits=c(0,29),breaks=seq(0,20,5),labels=label_percent(scale=1)) +
+  labs(title="Biotechnology's share barely moved, while Bioengineering's rose",
+       x="Share of all NIH-administered records",y=NULL) +
+  theme_story() + theme(panel.grid.major.y=element_blank())
+```
+:::
+
+<p class="chart-note"><span class="dot dot-blue"></span> FY2010 &nbsp;&nbsp; <span class="dot dot-teal"></span> FY2025. Biotechnology went from 17.9% to 18.8%. Bioengineering went from 10.9% to 15.6%. <a href="dashboard.html">Explore the annual pattern</a>.</p>
+
+### Biotechnology funding over time
+
+The recorded award total rose, but its share of all recorded awards remained near one-fifth. A closer scale reveals a dip in the early 2010s, followed by increases after FY2015 and a leveling near $9 billion in the last few years. The axis begins at $5 billion. These amounts have not been adjusted for inflation.
+
+::: {.chart-block}
+```{r}
+#| fig-width: 10
+#| fig-height: 4.5
+annual |>
+  mutate(billions=biotechnology_award_dollars/1e9) |>
+  ggplot(aes(fiscal_year,billions)) +
+  geom_line(color=teal,linewidth=1.2) + geom_point(color=ink,size=1.6) +
+  scale_x_continuous(breaks=seq(2010,2025,3)) +
+  scale_y_continuous(labels=label_dollar(suffix="B"),breaks=seq(5,9,1),limits=c(5,9.5)) +
+  labs(title="Recorded Biotechnology awards rose, then leveled near $9B",x=NULL,y="Recorded award dollars") +
+  theme_story()
+```
+:::
+
+### What else is funded within Biotechnology?
+
+**Categories** are broad NIH reporting areas that can be assigned to one project at the same time. **Project terms** are more specific concepts NIH identifies from titles, abstracts, and aims. The category table shows which other broad research areas receive funding on Biotechnology records. The term chart shows examples of the work described in those records. [NIH RCDC FAQ](https://report.nih.gov/funding/categorical-spending/rcdc-faqs) and [RePORTER data elements](https://api.reporter.nih.gov/documents/Data%20Elements%20for%20RePORTER%20Project%20API_V2.pdf).
+
+The table uses FY2025, the latest year in the historical series, to show which other NIH spending categories carried the most recorded award dollars among Biotechnology records. Genetics and Translational Research lead the list. The shaded share column shows how common each category was among the **`r comma(a1$biotechnology_records)` Biotechnology records**. Darker cells mean a larger share. Genetics stands out because it appears on more than half of these records. A project may carry several categories, so the dollar totals overlap.
+
+```{r}
+co |>
+  slice_max(award_dollars,n=10,with_ties=FALSE) |>
+  transmute(`Additional spending category`=category,
+            `Biotechnology records`=records,
+            `Share of Biotechnology records`=within_biotechnology_pct,
+            `Recorded award dollars`=award_dollars/1e9) |>
+  gt() |>
+  fmt_number(columns=`Biotechnology records`,decimals=0) |>
+  fmt_number(columns=`Share of Biotechnology records`,decimals=1,pattern="{x}%") |>
+  fmt_currency(columns=`Recorded award dollars`,currency="USD",decimals=2,pattern="{x}B") |>
+  tab_header(title="Other spending categories on Biotechnology records, FY2025") |>
+  tab_source_note("Darker share cells mean a larger share of Biotechnology records. A record may have several categories, so dollar rows overlap.") |>
+  gtExtras::gt_theme_nytimes() |>
+  data_color(columns=`Share of Biotechnology records`,method="numeric",
+             palette=c("#f2f8f7","#d1e9e6","#68b6b4","#087e81"),domain=c(0,60))
+```
+
+The preferred terms offer a more concrete view of the research. **Genomics** appears on `r comma(terms$records[terms$term=="Genomics"])` Biotechnology-labeled FY2025 records. The terms below were selected for specificity before ranking them. This is an illustrative set, not an exhaustive list of all terms.
+
+::: {.chart-block}
+```{r}
+#| fig-width: 10
+#| fig-height: 5
+terms |>
+  slice_max(records,n=10,with_ties=FALSE) |>
+  mutate(term=fct_reorder(term,records)) |>
+  ggplot(aes(records,term)) +
+  geom_col(aes(fill=term=="Genomics"),width=.72) +
+  scale_fill_manual(values=c(`TRUE`=gold,`FALSE`=teal),guide="none") +
+  geom_text(aes(label=comma(records)),hjust=-.14,color=ink,size=3.6) +
+  scale_x_continuous(labels=comma,expand=expansion(mult=c(0,.16))) +
+  labs(title="Genomics leads these selected Biotechnology terms",x="Project-year records with the term",y=NULL) +
+  theme_story() + theme(panel.grid.major.y=element_blank())
+```
+:::
+
+## In further detail
+
+NIH uses its Research, Condition, and Disease Categorization (RCDC) system to report research by topic. Research themes cross category boundaries. Labels are useful summaries, but they do not fully describe a project. [Johnson et al. (2008)](https://pubmed.ncbi.nlm.nih.gov/18999112/) and [Talley et al. (2011)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5361216/).
+
+The historical analysis uses the FY2010–FY2025 NIH RePORTER / ExPORTER project-year CSV files. It keeps records administered by an NIH institute, center, or the Office of the Director. A project-year record is a funded application in one fiscal year, not a unique project across its lifetime. The Biotechnology group includes every record with the exact `Biotechnology` entry in `spending_categories_desc`, including records also labeled Bioengineering. In the comparison chart, Bioengineering is defined separately by its exact label. Both shares divide by all NIH-administered records in the same fiscal year.
+
+Annual award shares divide each label's recorded award dollars by the full recorded award total for NIH-administered records that year. Parent and subproject costs may overlap in that total, which may affect the shares. Missing award amounts are left out of dollar sums. The annual download includes counts of records with an amount. Within FY2025 Biotechnology, each additional spending category and preferred term is counted at most once per record. I selected specific terms before ranking them by frequency. Amounts have not been adjusted for inflation. These are descriptive comparisons. They do not test why funding changed. NIH notes that RCDC categories overlap, can change with scientific terminology, and do not add to the NIH budget. RePORTER records can also differ from frozen categorical spending reports. [NIH RCDC FAQ](https://report.nih.gov/funding/categorical-spending/rcdc-faqs) and [NIH guidance on parent and subproject costs](https://www.report.nih.gov/faqs).
+
+<div class="action-row"><a href="dashboard.html">Explore the interactive charts</a><a class="secondary" href="data.html">About the data and downloads</a><a class="secondary" href="recent.html">Recent projects in biotech</a></div>
+:::

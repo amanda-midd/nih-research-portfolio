@@ -1,0 +1,307 @@
+category,records,award_dollars,within_biotechnology_pct
+Genetics,7926,5164274487,57.68
+Translational Research,5759,3941329332,41.91
+Prevention,2975,2797547019,21.65
+Human Genome,3664,2751566380,26.66
+Infectious Diseases,2930,2697977593,21.32
+Clinical Research,2939,2464357515,21.39
+Rare Diseases,3778,2349751779,27.49
+Cancer,4148,2169256515,30.19
+Neurosciences,2820,1892986488,20.52
+Immunization,1764,1649197002,12.84
+Emerging Infectious Diseases,1433,1490535198,10.43
+Orphan Drug,2182,1459122717,15.88
+Vaccine Related,1448,1410511884,10.54
+HIV/AIDS,776,1402993031,5.65
+Brain Disorders,1878,1316163089,13.67
+Immunotherapy,2162,1314685742,15.73
+Pediatric,1756,1233289898,12.78
+Stem Cell and Progenitor Cell Research,1684,1070720536,12.26
+Clinical Trials and Supportive Activities,739,968285111,5.38
+Biodefense and Related Countermeasures,1192,944307150,8.67
+Women's Health Research,1022,935720299,7.44
+Neurodegenerative,1155,877015363,8.41
+Machine Learning and Artificial Intelligence,691,832126522,5.03
+Aging,1068,815889333,7.77
+Gene Therapy,1324,808887990,9.64
+Data Science,518,765520149,3.77
+Precision Medicine,1104,754785849,8.03
+Cancer Genomics,1402,740492179,10.2
+Digestive Diseases,1285,720390484,9.35
+Lung,1004,650378339,7.31
+Networking and Information Technology R&D (NITRD),799,604207902,5.81
+Vaccine Related - AIDS,260,585303905,1.89
+Hematology,905,568488588,6.59
+Induced Pluripotent Stem Cell Research,710,535483604,5.17
+Acquired Cognitive Impairment,599,522772644,4.36
+Adult/Somatic Stem Cell and Progenitor Cell Research,849,514729469,6.18
+Dementia,583,509560593,4.24
+Alzheimer's Disease including Alzheimer's Disease Related Dementias (AD/ADRD),565,497621282,4.11
+Nanotechnology,833,472147353,6.06
+Health Services,107,468083430,0.78
+Alzheimer's Disease,513,459039847,3.73
+Regenerative Medicine,872,454794423,6.35
+Behavioral and Social Science,546,452285975,3.97
+Digital Health,95,423253121,0.69
+Cardiovascular,698,412653065,5.08
+Biomedical Imaging,604,400016993,4.4
+Transplantation,522,388413843,3.8
+Mental Health,389,333599980,2.83
+Vector-Borne Diseases,402,312340897,2.93
+Pneumonia and Influenza,261,295407231,1.9
+Heart Disease,499,286246778,3.63
+Pediatric Cancer,481,270051908,3.5
+Autoimmune Disease,458,270037826,3.33
+Influenza,205,259927493,1.49
+Coronaviruses,309,254544034,2.25
+Health Disparities and Racial or Ethnic Minority Health Research,379,252712371,2.76
+Breast Cancer,471,246450493,3.43
+Liver Disease,387,241908601,2.82
+Substance Misuse,308,234566134,2.24
+Microbiome,334,230322489,2.43
+Eye Disease and Disorders of Vision,368,222148851,2.68
+Men's Health Research,376,220666640,2.74
+Antimicrobial Resistance,364,213701482,2.65
+Health Disparities Research,316,212207602,2.3
+Nutrition,337,205216418,2.45
+"Dental, Oral, and Craniofacial Disease",312,200849203,2.27
+Intellectual and Developmental Disabilities (IDD),222,190823590,1.62
+Tuberculosis,165,188158281,1.2
+Social Determinants of Health,251,180008711,1.83
+Drug Abuse (NIDA only),212,177530901,1.54
+Basic Behavioral and Social Science,271,174481327,1.97
+Brain Cancer,366,170299640,2.66
+Urologic Diseases,313,166591462,2.28
+Congenital Structural Anomalies,262,162559130,1.91
+Lymphatic Research,266,159551349,1.94
+Diabetes,264,155753995,1.92
+Human Embryonic Stem Cell Research,233,153995581,1.7
+Kidney Disease,251,150293205,1.83
+Racial and Ethnic Minority Health Research,211,150080890,1.54
+Patient Safety,165,146191385,1.2
+Lung Cancer,277,145070751,2.02
+Pediatric - AIDS,61,141216608,0.44
+Sexually Transmitted Infections,213,136091260,1.55
+Genetic Testing,147,133852595,1.07
+Contraception/Reproduction,214,126410536,1.56
+Lymphoma,199,121110881,1.45
+Radiation Oncology,219,120283777,1.59
+Perinatal Period - Conditions Originating in Perinatal Period,193,119678009,1.4
+Pancreatic Cancer,253,114291655,1.84
+Prostate Disease,214,114086847,1.56
+Pain Research,178,113239279,1.3
+Gene Therapy Clinical Trials,122,112556783,0.89
+Childhood Leukemia,210,110753381,1.53
+Colorectal Cancer,195,109552759,1.42
+Skin Cancer,198,109221045,1.44
+Malaria,167,107398170,1.22
+Natural Products,140,104793373,1.02
+Alzheimer's Disease Related Dementias (ADRD),138,103019290,1.0
+Prostate Cancer,203,102838052,1.48
+Organ Transplantation,133,102175170,0.97
+Mental Illness,129,101394459,0.94
+Cerebrovascular,158,100751570,1.15
+Obesity,173,100378288,1.26
+Building Research Capacity at Institutions with Limited NIH Funding,293,96916807,2.13
+Physical Injury - Accidents and Adverse Effects,187,94568868,1.36
+Chronic Liver Disease and Cirrhosis,158,90769380,1.15
+Comparative Effectiveness Research,47,90086618,0.34
+Chronic Pain,135,88947270,0.98
+Heart Disease - Coronary Heart Disease,143,83478410,1.04
+Complementary and Integrative Health,144,81903639,1.05
+Coronaviruses Vaccines,143,81325702,1.04
+Hepatitis,119,80251952,0.87
+Ovarian Cancer,142,79317957,1.03
+Opioids,114,72960348,0.83
+Arthritis,128,71190451,0.93
+Primary Immunodeficiencies,78,68006115,0.57
+Infertility,106,61931101,0.77
+Tickborne Diseases,86,60961563,0.63
+Pregnancy,115,60367798,0.84
+Amyotrophic Lateral Sclerosis (ALS),59,60071316,0.43
+Tuberculosis Vaccine,42,59958866,0.31
+Malaria Vaccine,73,59324862,0.53
+Autism,60,59244208,0.44
+Maternal Health,90,58588914,0.65
+Coronaviruses Disparities and At-Risk Populations,80,58304246,0.58
+"Alcoholism, Alcohol Use and Health",82,57652074,0.6
+Estrogen,82,56923297,0.6
+Peripheral Neuropathy,76,56913766,0.55
+Geroscience,86,54469278,0.63
+Atherosclerosis,109,54135435,0.79
+Schizophrenia,55,53704408,0.4
+Opioid Misuse and Addiction,90,53698556,0.65
+Frontotemporal Dementia (FTD),64,52460958,0.47
+Muscular Dystrophy,92,51110261,0.67
+Liver Cancer,93,50725198,0.68
+Sickle Cell Disease,69,49350312,0.5
+Neuroblastoma,76,48589568,0.55
+"Preterm, Low Birth Weight and Health of the Newborn",91,48416593,0.66
+Serious Mental Illness,62,48142069,0.45
+Coronaviruses Therapeutics and Interventions,77,45406792,0.56
+Wound Healing and Care,94,43863658,0.68
+Inflammatory Bowel Disease,88,43639837,0.64
+Parkinson's Disease,54,43517550,0.39
+Pulmonary Fibrosis,60,42689681,0.44
+Hepatitis - B,51,42676960,0.37
+End Stage Renal Disease,47,42397621,0.34
+Physical Activity,57,41953017,0.41
+Pneumonia,65,40006583,0.47
+Rehabilitation,73,39566977,0.53
+Foodborne Illness,73,38725692,0.53
+Disability Research,41,37970328,0.3
+Dietary Supplements,71,36853788,0.52
+Stimulant Use and Misuse,51,36212623,0.37
+Epilepsy,61,34396038,0.44
+Stroke,54,34181964,0.39
+Hearing Loss,42,33973109,0.31
+Cervical Cancer,45,33839819,0.33
+Asthma,62,32759066,0.45
+Sepsis,62,32662880,0.45
+Depression,36,32360204,0.26
+Assistive Technology,43,31286023,0.31
+Lupus,47,30659782,0.34
+Conditions Affecting the Embryonic and Fetal Periods,40,29712478,0.29
+Chronic Obstructive Pulmonary Disease,37,29621359,0.27
+Macular Degeneration,38,28766492,0.28
+Traumatic Head and Spine Injury,47,27854306,0.34
+Infant Mortality,54,27467898,0.39
+Vascular Contributions to Cognitive Impairment and Dementia (VCID),47,27307659,0.34
+Multiple Sclerosis,55,26546786,0.4
+Dissemination and Implementation Research,17,25877074,0.12
+Tobacco,39,25557299,0.28
+Climate-Related Exposures and Conditions,42,25077338,0.31
+Duchenne/ Becker Muscular Dystrophy,51,25021769,0.37
+Endocrine Disruptors,31,24943965,0.23
+Osteoarthritis,55,24483324,0.4
+Down Syndrome,26,24167386,0.19
+Acute Respiratory Distress Syndrome,44,23885282,0.32
+Hepatitis - C,35,23538104,0.25
+Osteoporosis,34,23352555,0.25
+Sleep Research,42,22936431,0.31
+"Breastfeeding, Lactation and Breast Milk",36,22826683,0.26
+Congenital Heart Disease,44,22671066,0.32
+Fentanyl Misuse and Addiction,28,22364203,0.2
+Tobacco Smoke and Health,31,21948393,0.23
+Rural Health,39,21332690,0.28
+Lyme Disease,30,21299825,0.22
+Topical Microbicides,23,19915951,0.17
+Cystic Fibrosis,48,19749069,0.35
+Maternal Morbidity and Mortality,28,19671152,0.2
+Zika Virus,26,19410475,0.19
+Anxiety Disorders,19,18017929,0.14
+Rheumatoid Arthritis,36,17250890,0.26
+Food Allergies,31,16903223,0.23
+Pulmonary Hypertension,27,16589689,0.2
+Cost Effectiveness Research,19,16388084,0.14
+Esophageal Cancer,30,15918888,0.22
+Primary Health Care,23,15822290,0.17
+Human Fetal Tissue,20,15448953,0.15
+Huntington's Disease,30,15320169,0.22
+Cocaine,26,15146117,0.19
+Hypertension,29,15083465,0.21
+Cannabinoid Research,25,15002987,0.18
+Orthopoxviruses,19,14411520,0.14
+Traumatic Brain Injury (TBI),22,14362356,0.16
+Neurofibromatosis,22,14335942,0.16
+Major Depressive Disorder,18,14223439,0.13
+Scleroderma,15,14043737,0.11
+Childhood Injury,15,13972173,0.11
+Stomach Cancer,30,13778234,0.22
+Uterine Cancer,21,13619473,0.15
+Mucopolysaccharidoses (MPS),19,13243161,0.14
+American Indian or Alaska Native,20,13201966,0.15
+Post-Acute Sequelae of SARS-CoV-2 infection (PASC) including Long COVID,26,12926530,0.19
+HPV and/or Cervical Cancer Vaccines,13,12912024,0.09
+Usher Syndrome,15,12153493,0.11
+Bipolar Disorder,11,11968399,0.08
+Methamphetamine,14,11883176,0.1
+Headaches,4,11540677,0.03
+Polycystic Kidney Disease,25,11286891,0.18
+Post-Traumatic Stress Disorder (PTSD),12,11226061,0.09
+Batten Disease,9,10757713,0.07
+Lewy Body Dementia,16,10456418,0.12
+Health Effects of Indoor Air Pollution,18,10092462,0.13
+Fetal Alcohol Spectrum Disorders (FASD),9,10090976,0.07
+Pediatric Cardiomyopathy,22,10026227,0.16
+Crohn's Disease,18,9781191,0.13
+Urinary Infection,24,9729369,0.17
+Sjogren's Disease,10,9444507,0.07
+Congenital Muscular Dystrophy,8,9302997,0.06
+Psychosis,15,9292198,0.11
+Spinal Cord Injury,16,8957984,0.12
+Harm Reduction for Substance Misuse,7,8303667,0.05
+Coronaviruses Diagnostics and Prognostics,19,8039177,0.14
+Cooley's Anemia,15,7728461,0.11
+Transmissible Spongiform Encephalopathy (TSE),13,7636466,0.09
+Endometriosis,11,7511739,0.08
+Valley Fever,20,7306001,0.15
+Physical Rehabilitation,19,7236649,0.14
+Eczema / Atopic Dermatitis,9,7151200,0.07
+Emphysema,10,6943654,0.07
+Menopause,6,6831681,0.04
+Cachexia,12,6737156,0.09
+Neonatal Respiratory Distress,13,6541468,0.09
+West Nile Virus,11,5998663,0.08
+Tuberous Sclerosis,11,5858911,0.08
+Sarcopenia,11,5739719,0.08
+Endocannabinoid System Research,8,5703684,0.06
+Fragile X Syndrome,11,5437607,0.08
+Rett Syndrome,12,5392722,0.09
+Childhood Obesity,9,5374354,0.07
+Lymphedema,8,5370667,0.06
+Telehealth,15,5234047,0.11
+Prescription Drug Misuse,11,5216270,0.08
+Psoriasis,10,5153037,0.07
+Migraine,3,5075373,0.02
+Charcot-Marie-Tooth Disease,9,4791625,0.07
+Myotonic Dystrophy,13,4702490,0.09
+Myasthenia Gravis,9,4609049,0.07
+Facioscapulohumeral Muscular Dystrophy,6,3910110,0.04
+Attention Deficit Hyperactivity Disorder (ADHD),4,3785226,0.03
+Hodgkin's Disease,7,3782508,0.05
+Therapeutic Cannabinoid Research,9,3766328,0.07
+Burden of Illness,7,3560307,0.05
+Spinal Muscular Atrophy,8,3524029,0.06
+Unintentional Childhood Injury,7,3239891,0.05
+Hyperbaric Oxygen,2,3140497,0.01
+Testicular Cancer,4,3078120,0.03
+Anthrax,5,2920368,0.04
+Cerebral Palsy,7,2905364,0.05
+Spina Bifida,8,2839025,0.06
+Electronic Nicotine Delivery Systems,6,2724692,0.04
+Palliative Care,5,2712447,0.04
+Suicide,3,2580238,0.02
+Violence Research,3,2578581,0.02
+Allergic Rhinitis (Hay Fever),3,2572575,0.02
+Celiac Disease,4,2476600,0.03
+Dystonia,5,2371711,0.04
+Back Pain,6,2290918,0.04
+Digestive Diseases - (Gallbladder),8,2268774,0.06
+Osteogenesis Imperfecta,5,2252802,0.04
+Adolescent Sexual Activity,3,2185280,0.02
+Sarcoidosis,6,2159407,0.04
+Fibroid Tumors (Uterine),4,2106014,0.03
+Penile Diseases,7,2048494,0.05
+Hydrocephalus,4,2035822,0.03
+Emergency Care,4,1939170,0.03
+Youth Violence,2,1876090,0.01
+Lead Poisoning,4,1820724,0.03
+Urinary Incontinence,2,1606125,0.01
+Suicide Prevention,1,1479918,0.01
+Temporomandibular Muscle/Joint Disorder (TMJD),4,1437352,0.03
+Cannabidiol Research,5,1388328,0.04
+Vaginal Cancer,3,1370359,0.02
+Otitis Media,3,1237156,0.02
+Sudden Infant Death Syndrome,3,1161267,0.02
+Pelvic Inflammatory Disease,3,905088,0.02
+Digestive Diseases - (Peptic Ulcer),2,750326,0.01
+Child Abuse and Neglect Research,1,702491,0.01
+Underage Drinking,2,688139,0.01
+Substance Misuse Prevention,1,608483,0.01
+Interstitial Cystitis,2,509176,0.01
+Teenage Pregnancy,1,503838,0.01
+Eating Disorders,1,432501,0.01
+Caregiving Research,1,308285,0.01
+Chronic Fatigue Syndrome (ME/CFS),1,182069,0.01
+Ataxia Telangiectasia,1,34454,0.01

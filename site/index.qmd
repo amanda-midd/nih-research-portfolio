@@ -1,0 +1,83 @@
+---
+title: "Inside the NIH research portfolio"
+author: "Amanda Middelthon"
+format:
+  html:
+    title-block-banner: false
+---
+
+```{r}
+#| include: false
+library(tidyverse)
+library(scales)
+annual <- read_csv("data/annual.csv",show_col_types=FALSE)
+teal <- "#087e81"; blue <- "#2563a6"; ink <- "#102f3a"
+theme_home <- function() {
+  theme_minimal(base_family="sans",base_size=11) +
+    theme(plot.title=element_text(face="bold",size=14,color=ink),
+          axis.title=element_text(color=ink,size=10),
+          axis.text=element_text(color="#4c6670",size=9),
+          panel.grid.minor=element_blank(),panel.grid.major.x=element_blank(),
+          plot.margin=margin(10,14,10,10))
+}
+```
+
+::: {.hero}
+<div class="eyebrow hero-meta"><span>DSC 540 final project</span><span>Amanda Middelthon</span><span>December 16, 2026</span></div>
+<h1>Inside the NIH research portfolio</h1>
+<p>How did NIH project counts and recorded funding change from FY2010 to FY2025? And within that wider picture, how prominent is Biotechnology?</p>
+:::
+
+::: {.story-wrap}
+
+<p class="section-kicker">The bigger picture</p>
+<p class="lede">How did the number of NIH-administered project-year records and their recorded award dollars change over time? Which spending categories received the largest totals?</p>
+
+::: {.home-chart-grid}
+::: {.home-chart}
+```{r}
+#| fig-width: 5.2
+#| fig-height: 3.3
+annual |>
+  ggplot(aes(fiscal_year,records)) +
+  geom_line(color=blue,linewidth=1.2) + geom_point(color=ink,size=1.4) +
+  scale_x_continuous(breaks=c(2010,2015,2020,2025)) +
+  scale_y_continuous(labels=label_comma(),expand=expansion(mult=c(.06,.08))) +
+  labs(title="NIH project records, FY2010–FY2025",x=NULL,y="Project-year records") +
+  theme_home()
+```
+:::
+::: {.home-chart}
+```{r}
+#| fig-width: 5.2
+#| fig-height: 3.3
+annual |>
+  mutate(billions=award_dollars/1e9) |>
+  ggplot(aes(factor(fiscal_year),billions)) +
+  geom_col(fill=teal,width=.72) +
+  scale_x_discrete(breaks=c("2010","2015","2020","2025")) +
+  scale_y_continuous(labels=label_dollar(suffix="B"),expand=expansion(mult=c(0,.07))) +
+  labs(title="Recorded NIH awards by fiscal year",x=NULL,y="Recorded award dollars") +
+  theme_home()
+```
+:::
+:::
+
+<p class="chart-note">These are NIH-administered project-year records. A continuing project can appear in multiple years. Award dollars have not been adjusted for inflation. Parent and subproject costs may overlap in the funding totals. <a href="data.html#limits-to-interpretation">Read about the data</a>.</p>
+
+## Biotechnology
+
+Biotechnology can shape how we study and treat disease, so its place in publicly funded research matters. [Recent work on cell and gene therapies](https://pmc.ncbi.nlm.nih.gov/articles/PMC12172261/) makes the field feel fast-growing. Do NIH-funded project records show an upward trend? **How prominent is Biotechnology in the NIH portfolio, and what kinds of research does that label contain?**
+
+Here, Biotechnology means the exact NIH spending category, whether or not the word appears in a project title. Bioengineering appears in one comparison chart to show why the choice of label matters.
+
+<div class="page-card-grid">
+<a class="page-card" href="data.html"><span>01 · Sources</span><strong>About the data</strong><small>See definitions, limitations, source links, and downloadable summaries.</small></a>
+<a class="page-card" href="results.html"><span>02 · Main story</span><strong>Results and figures</strong><small>Start with the whole portfolio, then examine Biotechnology and its research themes.</small></a>
+<a class="page-card" href="dashboard.html"><span>03 · Interactive</span><strong>Explore the data</strong><small>Change years and inspect categories and terms.</small></a>
+<a class="page-card" href="recent.html"><span>04 · Recent projects</span><strong>Recent projects in biotech</strong><small>View a separate FY2026 snapshot of projects carrying the Biotechnology preferred term.</small></a>
+</div>
+
+<div class="action-row"><a class="secondary" href="assets/nih_portfolio_slides.pdf">Slides (PDF)</a></div>
+
+:::

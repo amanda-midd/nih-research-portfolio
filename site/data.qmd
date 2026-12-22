@@ -1,0 +1,45 @@
+---
+title: "About the data"
+format:
+  html:
+    title-block-banner: false
+---
+
+::: {.story-wrap}
+
+# About the data
+
+The analysis uses NIH RePORTER / ExPORTER project-year files for FY2010–FY2025. It includes records whose administering agency code identifies an NIH institute, center, or the Office of the Director. “NIH-administered” describes **which agency manages the grant record**. It does not mean every project was conducted at NIH. Records administered by VA, FDA, AHRQ, CDC, and other agencies in the files are excluded.
+
+## How the labels were assigned
+
+A record is included in the main analysis when its `spending_categories_desc` field contains the exact category **Biotechnology**. Records carrying both Biotechnology and Bioengineering are included once in the Biotechnology group. Bioengineering is defined separately in one comparison chart. These are NIH Research, Condition, and Disease Categorization (RCDC) spending categories. A project can carry many categories. I used the category rather than searching titles or abstracts because a relevant project may never use the word “biotechnology.”
+
+A project-year record is an application in one fiscal year, not a unique project across its lifetime. Annual Biotechnology shares divide its count or recorded award dollars by the corresponding total for NIH-administered records that year. The FY2025 table ranks other spending categories on Biotechnology records by recorded award dollars. Its rows overlap and must not be summed. The term chart counts Biotechnology records containing each selected exact preferred term. Terms were chosen for specificity before ranking them by frequency.
+
+Spending **categories** summarize broad research areas for NIH reporting. **Project terms** are more specific concepts identified from a project's title, abstract, and aims. They offer another way to see the work inside a category, but a term is not a separate spending category. [NIH RCDC FAQ](https://report.nih.gov/funding/categorical-spending/rcdc-faqs) and [RePORTER data elements](https://api.reporter.nih.gov/documents/Data%20Elements%20for%20RePORTER%20Project%20API_V2.pdf).
+
+## Limits to interpretation
+
+Award dollars have not been adjusted for inflation. Missing award amounts are left out of dollar sums. The annual download includes counts of records with an amount. The full NIH dollar totals add parent awards and their subprojects. [NIH explains](https://www.report.nih.gov/faqs) that parent costs already include subproject costs. Adding both means the totals are higher than distinct funding. The Biotechnology label often appears on subproject records rather than their parent records, so its dollar total is affected differently. The displayed Biotechnology dollar shares use the higher full NIH total as their denominator and may be lower than they would be with a corrected total.
+
+Categories overlap and can change with scientific terminology. NIH does not budget by RCDC category, and project file totals can differ from frozen categorical spending reports. The trends are descriptive, not a causal test of why funding changed. [NIH RCDC FAQ](https://report.nih.gov/funding/categorical-spending/rcdc-faqs).
+
+The [separate FY2026 snapshot](recent.html) comes from a saved RePORTER API file whose RCDC spending-category fields are empty. It selects NIH-administered records with the exact preferred project term “Biotechnology,” including records whose titles do not use that word. Preferred project terms and RCDC spending categories are different classifications, so this snapshot is **not** part of the historical comparison and should not be interpreted as the most funded Biotechnology-category projects in FY2026.
+
+## Download the data
+
+The original compiled project file, `project_master_df.csv`, is **6.26 GB**, so it is too large to add as a downloadable file on this site. All data for this project came from NIH RePORTER and ExPORTER. The two smaller CSVs below contain the category summaries used on the site.
+
+<div class="action-row"><a href="https://reporter.nih.gov/exporter" target="_blank" rel="noopener">NIH RePORTER / ExPORTER source</a><a class="secondary" href="data/categories.csv" download>All-category summary CSV</a><a class="secondary" href="data/biotechnology_co_2025.csv" download>Biotechnology categories CSV</a></div>
+
+## References
+
+1. Johnson, C., Lau, W., Bhandari, A., & Hays, T. (2008). [A best-fit model for concept vectors in biomedical research grants](https://pubmed.ncbi.nlm.nih.gov/18999112/). *AMIA Annual Symposium Proceedings*.
+2. Talley, E. M., et al. (2011). [Database of NIH grants using machine-learned categories and graphical clustering](https://doi.org/10.1038/nmeth.1619). *Nature Methods*, 8, 443–444.
+3. National Institutes of Health. [RCDC categories at a glance](https://grants.nih.gov/funding/explore-data-on-funded-projects/rcdc-categories-at-a-glance) and [RCDC frequently asked questions](https://report.nih.gov/funding/categorical-spending/rcdc-faqs).
+4. Barrett, D., & Digaudio, D. (2025). [The landscape of cell and gene therapy today](https://pmc.ncbi.nlm.nih.gov/articles/PMC12172261/). *Molecular Therapy*, 33(6), 2316–2323.
+5. Azoulay, P., Li, D., Graff Zivin, J. S., & Sampat, B. N. (2019). [Public R&D investments and private-sector patenting: Evidence from NIH funding rules](https://pmc.ncbi.nlm.nih.gov/articles/PMC6818650/). *Review of Economic Studies*, 86(1), 117–152.
+6. Cleary, E. G., Beierlein, J. M., Khanuja, N. S., McNamee, L. M., & Ledley, F. D. (2018). [Contribution of NIH funding to new drug approvals 2010–2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC5878010/). *Proceedings of the National Academy of Sciences*, 115(10), 2329–2334.
+
+:::
